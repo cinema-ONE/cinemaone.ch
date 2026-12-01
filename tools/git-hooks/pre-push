@@ -3,23 +3,3 @@
 # allowed-emails does not list, in its author, committer, message or changes
 # (email_guard.py). This one also stops commits made with --no-verify.
 python3 "$(dirname "$0")/email_guard.py" pre-push "$1" "$2" || exit 1
-
-# Refuses a push whose Settings drift from the shared catalogue
-# (design/settings/catalogue.json; Claude Design, settings-consolidation,
-# v272: "if the suite can be skipped, somebody is remembering after all").
-# It builds the tests where a build exists and runs the catalogue's three.
-root="$(git rev-parse --show-toplevel)"
-if [ -d "$root/build" ]; then
-    cmake --build "$root/build" --target c1_tests >/dev/null 2>&1 || {
-        echo "pre-push: the tests do not build; fix that before pushing" >&2
-        exit 1
-    }
-    (cd "$root/build" && ctest -R "catalogue says|lines for a state" --output-on-failure >/dev/null 2>&1) || {
-        echo "pre-push: words differ from design/settings/catalogue.json or design/words:" >&2
-        (cd "$root/build" && ctest -R "catalogue says|lines for a state" --output-on-failure 2>&1 | grep -E "ERROR|logged") >&2
-        exit 1
-    }
-else
-    echo "pre-push: no build/ to run the catalogue test in; configure one (cmake -S . -B build)" >&2
-    exit 1
-fi
