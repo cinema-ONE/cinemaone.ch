@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuses a commit whose author, committer or staged changes carry an e-mail
+# address that allowed-emails does not list (email_guard.py).
+exec python3 "$(dirname "$0")/email_guard.py" pre-commit

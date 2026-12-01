@@ -1,0 +1,36 @@
+@font-face { font-family: "Public Sans"; font-weight: 400; src: url("fonts/PublicSans-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Public Sans"; font-weight: 500; src: url("fonts/PublicSans-Medium.ttf") format("truetype"); font-display: swap; }
+
+/* The product's own look: dark only, copper accent (cinemaONE design system). */
+:root {
+  --canvas: #0a0a0d;
+  --plate: #15151b;
+  --line: rgba(255, 255, 255, 0.12);
+  --ink: #f4f4f8;
+  --ink-2: #c5c5cf;
+  --ink-3: #8e8e99;
+  --accent-soft: #dcc3b6;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--canvas); color: var(--ink); }
+body { font: 400 17px/1.6 "Public Sans", -apple-system, "Segoe UI", system-ui, sans-serif; padding-inline: 16px; }
+header, main, footer { max-width: 68ch; margin: 0 auto; }
+header { padding-block: 24px 8px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
+.mark { font-weight: 500; font-size: 20px; color: var(--ink); text-decoration: none; letter-spacing: 0.01em; }
+.mark span { color: var(--accent-soft); }
+nav { display: flex; gap: 16px; }
+nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
+nav a:hover, nav a:focus-visible, nav a[aria-current] { color: var(--ink); }
+main { padding-block: 24px 48px; }
+h1, h2, h3 { font-weight: 400; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 2rem; margin: 0.3em 0 0.4em; }
+h2 { font-size: 1.3rem; margin: 1.8em 0 0.4em; }
+h3 { font-size: 1.05rem; font-weight: 500; margin: 1.4em 0 0.3em; }
+p, li { color: var(--ink-2); }
+strong { color: var(--ink); font-weight: 500; }
+a { color: var(--accent-soft); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; border-radius: 3px; }
+.updated { color: var(--ink-3); font-size: 15px; }
+pre { background: var(--plate); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); padding-block: 16px 32px; color: var(--ink-3); font-size: 14px; }

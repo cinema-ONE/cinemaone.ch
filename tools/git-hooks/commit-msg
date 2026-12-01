@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuses a commit message that carries an e-mail address allowed-emails does
+# not list (email_guard.py).
+exec python3 "$(dirname "$0")/email_guard.py" commit-msg "$1"

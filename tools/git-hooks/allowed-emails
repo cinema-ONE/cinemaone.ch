@@ -1,0 +1,7 @@
+# E-mail addresses that may appear in this repository, one per line; @domain
+# allows a whole domain. email_guard.py checks commits and pushes against it.
+# Never list a personal address here.
+
+@users.noreply.github.com   # GitHub noreply identities, the commit identity among them
+contact@cinemaone.ch   # the public contact of the site and the store listings (Adrian 2026-12-01)
+noreply@anthropic.com       # the Co-Authored-By trailer
