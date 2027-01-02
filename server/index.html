@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to get a server – cinemaONE</title>
+<meta name="description" content="What a cinemaONE Server is, what you need for one, and how it is set up.">
+<link rel="alternate" hreflang="en" href="https://cinemaone.ch/server/">
+<link rel="alternate" hreflang="de" href="https://cinemaone.ch/server/de/">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/server.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="../">cinema<span>ONE</span></a>
+  <nav><a href="./" aria-current="page">Server</a> <a href="../privacy/">Privacy</a> <a href="de/" lang="de" hreflang="de">Deutsch</a></nav>
+</header>
+<main>
+  <h1>How to get a server</h1>
+  <p>A cinemaONE Server is a program on your own NAS or computer that looks after your films, series and music. It gives them to the cinemaONE apps and to a web browser, and it never changes, moves or deletes a file of yours.</p>
+  <!-- When the server is public: take this line out. -->
+  <p class="note"><strong>Not open to everybody yet.</strong> This page shows what it takes and how it goes. <a href="#until-then">What you can do until then</a></p>
+  <figure class="drawing">
+    <svg viewBox="0 0 360 268" role="img" aria-labelledby="drawing-title drawing-text">
+      <title id="drawing-title">From your NAS to your screens</title>
+      <desc id="drawing-text">Inside your home network, a NAS or computer with your films, series and music sends them to a television and a phone or tablet with the app, and to a browser without an app.</desc>
+      <rect class="home" x="1" y="1" width="358" height="266" rx="12"/>
+      <text class="small" x="180" y="24">Your home network</text>
+      <rect class="shape" x="150" y="40" width="60" height="52" rx="4"/>
+      <path class="shape" d="M162 50v24M174 50v24M186 50v24M198 50v24M162 83h.01M170 83h28"/>
+      <text x="180" y="112">Your NAS or computer</text>
+      <text class="small" x="180" y="129">films, series, music</text>
+      <path class="way" d="M180 140v26M62 166v-7a6 6 0 0 1 6-6h224a6 6 0 0 1 6 6v7M58 162l4 4 4-4M176 162l4 4 4-4M294 162l4 4 4-4"/>
+      <rect class="shape" x="33" y="178" width="58" height="35" rx="3"/>
+      <path class="shape" d="M52 220h20"/>
+      <path class="play" d="M57 188l13 7.5-13 7.5z"/>
+      <rect class="shape" x="168" y="176" width="24" height="44" rx="4"/>
+      <path class="play" d="M176 191l10 6-10 6z"/>
+      <rect class="shape" x="269" y="178" width="58" height="42" rx="3"/>
+      <path class="shape" d="M269 188h58M275 183h.01M280 183h.01"/>
+      <path class="play" d="M293 196l13 7.5-13 7.5z"/>
+      <text x="62" y="240">Television</text><text class="small" x="62" y="256">with the app</text>
+      <text x="180" y="240">Phone, tablet</text><text class="small" x="180" y="256">with the app</text>
+      <text x="298" y="240">Browser</text><text class="small" x="298" y="256">without an app</text>
+    </svg>
+  </figure>
+
+  <h2>What you need</h2>
+  <ul>
+    <li><strong>A machine that stays on.</strong> A NAS (a box with hard disks in your home network) or a computer, with a 64-bit Intel or AMD processor and about 2 GB of free memory. ARM processors, as in many of the cheapest NAS, do not work yet.</li>
+    <li><strong>Docker on it.</strong> That is an app which runs other programs, each shut off from the rest. Many NAS have it in their app store, under this name or another.</li>
+    <li><strong>Your films and series as files in folders.</strong> The server brings none of its own.</li>
+    <li><strong>A home network.</strong> Best with a cable at the server, and for 4K at the television too.</li>
+    <li><strong>Two small things.</strong> An authenticator app on your phone, for signing in. And a free account at <a href="https://www.themoviedb.org/signup">TMDB</a>, where titles and pictures come from.</li>
+  </ul>
+
+  <h3 id="folders">How the folders should look</h3>
+  <pre class="as-is" tabindex="0" role="region" aria-label="Example of folders"><code>Films/
+  Blade Runner (1982)/
+    Blade Runner (1982).mkv
+    Blade Runner (1982).en.srt
+Series/
+  Andor (2022)/
+    Season 01/
+      Andor (2022) - S01E01 - Kassa.mkv</code></pre>
+  <p>A film needs its year. Names as Plex or Jellyfin want them are understood.</p>
+
+  <h3>Is my machine strong enough?</h3>
+  <p>Mostly yes. The apps play your files as they are wherever they can, and then the server only hands them out. It has more to do when it must convert a film: for a browser that cannot play the file, or for a slow connection.</p>
+  <table>
+    <thead><tr><th scope="col">What you do</th><th scope="col">What is enough</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Play files as they are, up to 4K</th><td>Any 64-bit Intel or AMD processor with two cores</td></tr>
+      <tr><th scope="row">Convert films in 1080p</th><td>Four cores, such as an Intel Celeron J4125, or better</td></tr>
+      <tr><th scope="row">Convert films in 4K or HDR</th><td>An Intel N100 or better, with its graphics chip</td></tr>
+    </tbody>
+  </table>
+  <p class="updated">For one viewer at a time. Worked out from measurements on another computer, not tried on these processors.</p>
+
+  <h2>How it goes</h2>
+  <ol class="steps">
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 25V8h8l3 4h13v13z"/><path d="M12 16.5v5l4.5-2.5z"/></svg><div><strong>Put your films in folders.</strong> Each film with its title and year, such as <em>Blade Runner (1982)</em>.</div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="5" y="5" width="22" height="22" rx="3"/><path d="M16 10v9M12 15.5l4 4 4-4M11 23h10"/></svg><div><strong>Start the server on your NAS or computer.</strong> A short text tells Docker where your films are.</div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="6" width="26" height="20" rx="3"/><path d="M3 11.5h26M9 19h.01M14 19h.01M19 19h4"/></svg><div><strong>Make yourself its owner.</strong> Open the server’s page in a browser at home and enter its setup code.</div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="5" width="10" height="14" rx="1.5"/><rect x="18" y="5" width="10" height="14" rx="1.5"/><path d="M4 24h10M18 24h6"/></svg><div><strong>Add a library.</strong> Choose the folder. Titles and pictures come by themselves.</div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="6" width="26" height="17" rx="2"/><path d="M11 27h10M16 23v4"/></svg><div><strong>Start the app on your television or phone.</strong> It looks for the server in your network by itself.</div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M12.5 16l2.5 2.5 4.5-5"/></svg><div><strong>Approve the device.</strong> It shows a code, you say yes to it on the server’s page. Done.</div></li>
+  </ol>
+  <p>Every step in full is in <a href="#guide">the whole guide</a> below.</p>
+
+  <!-- When the server is public: this section becomes "Get it", with the address of the download and of the apps. -->
+  <h2 id="until-then">Not open to everybody yet</h2>
+  <p>There is no public download of the server so far, and the apps come by invitation. When that changes, this page will say so.</p>
+  <p>Until then:</p>
+  <ul>
+    <li><strong>Try the demo.</strong> If you have the app, choose <em>Try the demo</em> on its first page. It is a public server with free films, to look around. You need nothing of your own for it.</li>
+    <li><strong>Get your folders ready.</strong> <a href="#folders">How they should look</a> is above.</li>
+  </ul>
+
+  <h2 id="not-found">When the app finds no server</h2>
+  <h3>Is the server running?</h3>
+  <p>Open <code>http://192.168.1.20:8790</code> in a browser at home, with the address of your NAS in place of these numbers. If a page opens, the server is fine, and it is one of the points below.</p>
+  <h3>Are both in the same network?</h3>
+  <p>A guest Wi-Fi is a network of its own: from there the app cannot see the server. A phone must be on your Wi-Fi and not on mobile data.</p>
+  <h3>Give the address by hand</h3>
+  <p>The app’s first page also takes an address. Type the numbers alone, such as <code>192.168.1.20</code>. On an iPhone, a name such as <code>nas.home</code> does not work.</p>
+  <h3>iPhone and iPad: allow the local network</h3>
+  <p>The app asks once whether it may find devices in your network. If you said no, switch cinemaONE on in <em>Settings › Privacy &amp; Security › Local Network</em>.</p>
+  <h3>It works by hand, but not by itself</h3>
+  <p>Then the line <code>network_mode: host</code> is probably missing where the server is started in Docker. Without it the server cannot make itself known in your network.</p>
+
+  <details class="guide" id="guide">
+  <summary><h2>The whole guide</h2><span>Every step on a NAS, in full. A draft of 1 January 2027.</span></summary>
+  <p>The example is a UGREEN NAS with UGOS Pro. On other machines with Docker the buttons have other names. The server itself runs every day, on one computer so far. Steps 4 to 8 were walked through in an empty container, held to the processor and memory of a small NAS. We have not tried a UGREEN NAS ourselves: what is marked <span class="untried">(not tried)</span> comes from UGREEN’s own pages or from others who run one.</p>
+  <p><strong>Three words the Docker app uses.</strong> An <em>image</em> is the program as you load it. A <em>container</em> is that program running. A <em>project</em> is a short text, the <em>compose file</em>, that says how to start it.</p>
+
+  <h3>1. Find out two numbers</h3>
+  <p>The server should work as you and not as the administrator of the whole machine. For that it needs your user’s number and your group’s.</p>
+  <ol>
+    <li>In <strong>Control Panel › Terminal</strong>, switch on SSH, a way to type commands on the NAS from your computer. <span class="untried">(not tried)</span></li>
+    <li>On your computer, open <em>Terminal</em> (Mac, Linux) or <em>Windows Terminal</em> and sign in with your name on the NAS and its address: <code>ssh yourname@192.168.1.20</code>. The first time it asks whether to continue: type <code>yes</code>. Then it wants your NAS password. Nothing shows while you type it; that is normal.</li>
+    <li>Type <code>id</code>. The answer begins like <code>uid=1000(yourname) gid=10(admin)</code>. Write down the number after <code>uid=</code> and the one after <code>gid=</code>.</li>
+  </ol>
+  <p>Switch SSH off again when you are done.</p>
+
+  <h3>2. Make its folder</h3>
+  <p>In the <em>Files</em> app, make a folder <code>cinemaone-server</code> in the shared folder <code>docker</code>. The server keeps its database, pictures and settings there. If your NAS has an SSD, put the folder on it. Hard disks work too, and some pages open more slowly.</p>
+
+  <h3>3. Load the server</h3>
+  <!-- When the server is public: how to load it, and its full name for the image line in step 4. -->
+  <p class="note">This step is not possible yet, as there is no public download. It will be described here.</p>
+
+  <h3>4. Start it</h3>
+  <ol>
+    <li>Open the <strong>Docker</strong> app, then <strong>Project › Create</strong>. <span class="untried">(not tried)</span></li>
+    <li>Name it <code>cinemaone-server</code> and choose the folder from step 2.</li>
+    <li>Paste this text and change the lines marked <code>&lt;-</code>. Leave the spaces at the start of each line as they are: they are part of it.</li>
+  </ol>
+  <pre class="as-is" tabindex="0" role="region" aria-label="Compose file"><code>services:
+  cinemaone-server:
+    image: cinemaone-server:VERSION # &lt;-
+    container_name: cinemaone-server
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      PUID: "1000" # &lt;-
+      PGID: "10" # &lt;-
+    volumes: # &lt;-
+      - /volume1/docker/cinemaone-server:/config
+      - /volume1/Media/Films:/media/Films:ro
+      - /volume1/Media/Series:/media/Series:ro
+      # - /volume1/Media/Music:/media/Music:ro
+    # devices:
+    #   - /dev/dri:/dev/dri
+    mem_limit: 4g
+    cpu_shares: 512
+    stop_grace_period: 30s</code></pre>
+  <ul>
+    <li><code>image</code>: the name and version of the server from step 3.</li>
+    <li><code>PUID</code> and <code>PGID</code>: the two numbers from step 1.</li>
+    <li><code>volumes</code>: first the folder from step 2, then where your films and series are. Change only the part before <code>:/config</code> or <code>:/media/…</code>, and delete the lines you do not need. <code>:ro</code> means that the server may only read.</li>
+  </ul>
+  <p>Create the project. The server starts within a few seconds.</p>
+
+  <h3>5. Make yourself the owner</h3>
+  <ol>
+    <li>In the Docker app, open the container <code>cinemaone-server</code> and its <strong>Log</strong>. Near the end stands a line such as <code>Setup code ABCD-2345</code>. Only the last one counts.</li>
+    <li>In a browser at home, open <code>http://192.168.1.20:8790</code>, with the address of your NAS.</li>
+    <li>Enter the setup code and your name, then <strong>Continue</strong>.</li>
+    <li>Choose <strong>Set up an authenticator app</strong>. Scan the picture with that app, enter the six digits it shows, and choose <strong>Confirm</strong>. From now on you sign in with your name and such a code.</li>
+  </ol>
+
+  <h3>6. Add your films</h3>
+  <ol>
+    <li>On the first page, choose <strong>Add a library</strong>, then its kind: films, series, music, or videos for anything else.</li>
+    <li>Under <em>Token</em>, enter yours from TMDB. You find it in your account’s settings there, under <a href="https://www.themoviedb.org/settings/api">API</a>. TMDB first wants to know in a short form what it is for. You can also leave it empty and add it later in <strong>Manage › Server › Integrations</strong>; until then the titles have no pictures or stories.</li>
+    <li>Tick the folder and choose <strong>Add library</strong>. Titles appear as the server reads.</li>
+  </ol>
+  <p>Add one library for each kind, a small one first. Films you copy to the NAS later come by themselves after a few minutes.</p>
+
+  <h3>7. Connect the television and the phone</h3>
+  <ol>
+    <li>Start cinemaONE. An iPhone or iPad asks whether the app may find devices in your network: allow it.</li>
+    <li>Choose your server from the list. If it is not there, give its address by hand, such as <code>192.168.1.20</code>.</li>
+    <li>The app shows a code of eight characters. From the television, scan its picture with your phone. On a phone or tablet, choose <strong>Open the page on this phone</strong>. At a computer, open <code>http://192.168.1.20:8790/pair</code> and enter the code.</li>
+    <li>Sign in there as in step 5 and choose <strong>Approve</strong>. A few seconds later the app goes on by itself and asks who is watching.</li>
+  </ol>
+  <p>A code is good for ten minutes. After that the app offers a new one.</p>
+
+  <h3>8. A few settings</h3>
+  <p>In the browser, in <strong>Manage › Server › Settings</strong>:</p>
+  <ul>
+    <li><strong>Name:</strong> what the apps call this server.</li>
+    <li><strong>Languages</strong> and <strong>Regions:</strong> in which languages the stories are kept, and whose age ratings and release dates count.</li>
+    <li><strong>Jobs:</strong> what the server prepares in quiet hours: <em>Pictures at once</em>, <em>Scrub previews at once</em>, and <em>Episode fingerprints at once</em> for skipping intros and credits. All are off at first, which is <code>0</code>. On a small NAS, set one at a time to <code>1</code> and leave it some days.</li>
+  </ul>
+  <p>People in your home are added in <strong>Manage › People</strong>.</p>
+
+  <h3>The graphics chip</h3>
+  <p>Needed only for converting 4K and HDR films. Get everything running first. Then take the <code>#</code> and the space after it away from the two lines <code>devices</code> and <code>/dev/dri</code>, keep the rest of the spaces, and start the project again. Enter <code>/dev/dri/renderD128</code> in <strong>Manage › Server › Settings › Jobs › GPU</strong>, and restart the server where the page offers it. If the server does not start any more, the NAS does not hand out its chip: put the <code>#</code> back.</p>
+
+  <h3>Update, keep a copy, remove</h3>
+  <ul>
+    <li><strong>Update:</strong> change the version behind <code>image</code> in the compose file and start the project again. Your settings and everything you have watched stay. Do not switch the NAS off meanwhile.</li>
+    <li><strong>Keep a copy:</strong> everything the server knows is in its folder. Stop the project, copy the folder, start it again.</li>
+    <li><strong>Remove:</strong> delete the project, then the image, then the server’s folder. Your films were only read, so there is nothing to put back.</li>
+  </ul>
+
+  <h3>When something is wrong</h3>
+  <table>
+    <thead><tr><th scope="col">What you see</th><th scope="col">What it means</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">The page does not open</th><td>The address needs <code>http://</code> and <code>:8790</code>. If the log says <em>Address already in use</em>, another program has this port.</td></tr>
+      <tr><th scope="row">The log says <em>cannot be written by user</em></th><td><code>PUID</code> and <code>PGID</code> are not the owner of the server’s folder.</td></tr>
+      <tr><th scope="row">The log says <em>cannot be read by user</em></th><td>This user may not read your films. Give them the right to, or use the number of a user who has it.</td></tr>
+      <tr><th scope="row">The project does not start and names a line</th><td>The spaces at the start of that line are not as in the original. Paste the text again.</td></tr>
+      <tr><th scope="row">No films after a while</th><td>Look at the folders’ names. A film without a year is passed over.</td></tr>
+      <tr><th scope="row">A film stops and starts again on the television</th><td>Mostly the Wi-Fi. Try a network cable, at least for 4K.</td></tr>
+      <tr><th scope="row">A film plays in the apps but not in the browser</th><td>The browser cannot play it as it is, and the machine is too weak to convert it, or it is in HDR and there is no graphics chip.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Leave it at home for now.</strong> Reaching the server from the internet needs more than this guide says. Do not open the port 8790 in your router.</p>
+  </details>
+</main>
+<footer>cinemaONE, Switzerland</footer>
+</body>
+</html>

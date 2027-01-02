@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So kommst du zu einem Server – cinemaONE</title>
+<meta name="description" content="Was ein cinemaONE Server ist, was du dafür brauchst und wie du ihn einrichtest.">
+<link rel="alternate" hreflang="en" href="https://cinemaone.ch/server/">
+<link rel="alternate" hreflang="de" href="https://cinemaone.ch/server/de/">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/server.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="../../">cinema<span>ONE</span></a>
+  <nav><a href="./" aria-current="page">Server</a> <a href="../../privacy/" hreflang="en">Datenschutz (englisch)</a> <a href="../" lang="en" hreflang="en">English</a></nav>
+</header>
+<main>
+  <h1>So kommst du zu einem Server</h1>
+  <p>Ein cinemaONE Server ist ein Programm auf deinem eigenen NAS oder Computer, das sich um deine Filme, Serien und Musik kümmert. Er gibt sie an die cinemaONE-Apps und an einen Browser weiter und ändert, verschiebt oder löscht dabei nie eine deiner Dateien.</p>
+  <!-- When the server is public: take this line out. -->
+  <p class="note"><strong>Noch nicht für alle offen.</strong> Diese Seite zeigt, was es braucht und wie es geht. <a href="#until-then">Was du bis dahin tun kannst</a></p>
+  <figure class="drawing">
+    <svg viewBox="0 0 360 268" role="img" aria-labelledby="drawing-title drawing-text">
+      <title id="drawing-title">Von deinem NAS auf deine Bildschirme</title>
+      <desc id="drawing-text">In deinem Heimnetz schickt ein NAS oder Computer mit deinen Filmen, Serien und deiner Musik diese an einen Fernseher und ein Handy oder Tablet mit der App und an einen Browser ohne App.</desc>
+      <rect class="home" x="1" y="1" width="358" height="266" rx="12"/>
+      <text class="small" x="180" y="24">Dein Heimnetz</text>
+      <rect class="shape" x="150" y="40" width="60" height="52" rx="4"/>
+      <path class="shape" d="M162 50v24M174 50v24M186 50v24M198 50v24M162 83h.01M170 83h28"/>
+      <text x="180" y="112">Dein NAS oder Computer</text>
+      <text class="small" x="180" y="129">Filme, Serien, Musik</text>
+      <path class="way" d="M180 140v26M62 166v-7a6 6 0 0 1 6-6h224a6 6 0 0 1 6 6v7M58 162l4 4 4-4M176 162l4 4 4-4M294 162l4 4 4-4"/>
+      <rect class="shape" x="33" y="178" width="58" height="35" rx="3"/>
+      <path class="shape" d="M52 220h20"/>
+      <path class="play" d="M57 188l13 7.5-13 7.5z"/>
+      <rect class="shape" x="168" y="176" width="24" height="44" rx="4"/>
+      <path class="play" d="M176 191l10 6-10 6z"/>
+      <rect class="shape" x="269" y="178" width="58" height="42" rx="3"/>
+      <path class="shape" d="M269 188h58M275 183h.01M280 183h.01"/>
+      <path class="play" d="M293 196l13 7.5-13 7.5z"/>
+      <text x="62" y="240">Fernseher</text><text class="small" x="62" y="256">mit der App</text>
+      <text x="180" y="240">Handy, Tablet</text><text class="small" x="180" y="256">mit der App</text>
+      <text x="298" y="240">Browser</text><text class="small" x="298" y="256">ohne App</text>
+    </svg>
+  </figure>
+
+  <h2>Was du brauchst</h2>
+  <ul>
+    <li><strong>Ein Gerät, das immer läuft.</strong> Ein NAS (ein Kasten mit Festplatten in deinem Heimnetz) oder ein Computer, mit einem 64-Bit-Prozessor von Intel oder AMD und etwa 2 GB freiem Arbeitsspeicher. ARM-Prozessoren, wie in vielen der günstigsten NAS, gehen noch nicht.</li>
+    <li><strong>Docker darauf.</strong> Das ist eine App, die andere Programme ausführt, jedes vom Rest getrennt. Viele NAS haben sie in ihrem App-Angebot, unter diesem oder einem anderen Namen.</li>
+    <li><strong>Deine Filme und Serien als Dateien in Ordnern.</strong> Der Server bringt keine eigenen mit.</li>
+    <li><strong>Ein Heimnetz.</strong> Am besten mit Kabel am Server, und für 4K auch am Fernseher.</li>
+    <li><strong>Zwei Kleinigkeiten.</strong> Eine Authenticator-App auf deinem Handy, zum Anmelden. Und ein Gratiskonto bei <a href="https://www.themoviedb.org/signup">TMDB</a>, woher Titel und Bilder kommen.</li>
+  </ul>
+
+  <h3 id="folders">Wie die Ordner aussehen sollen</h3>
+  <pre class="as-is" tabindex="0" role="region" aria-label="Beispiel für Ordner"><code>Filme/
+  Blade Runner (1982)/
+    Blade Runner (1982).mkv
+    Blade Runner (1982).de.srt
+Serien/
+  Andor (2022)/
+    Season 01/
+      Andor (2022) - S01E01 - Kassa.mkv</code></pre>
+  <p>Ein Film braucht sein Jahr. Namen, wie Plex oder Jellyfin sie wollen, werden verstanden.</p>
+
+  <h3>Ist mein Gerät stark genug?</h3>
+  <p>Meistens ja. Die Apps spielen deine Dateien so ab, wie sie sind, wo immer sie können. Dann reicht der Server sie nur weiter. Mehr zu tun hat er, wenn er einen Film umwandeln muss: für einen Browser, der die Datei nicht abspielen kann, oder für eine langsame Verbindung.</p>
+  <table>
+    <thead><tr><th scope="col">Was du machst</th><th scope="col">Was dafür reicht</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Dateien abspielen, wie sie sind, bis 4K</th><td>Jeder 64-Bit-Prozessor von Intel oder AMD mit zwei Kernen</td></tr>
+      <tr><th scope="row">Filme in 1080p umwandeln</th><td>Vier Kerne, etwa ein Intel Celeron J4125, oder besser</td></tr>
+      <tr><th scope="row">Filme in 4K oder HDR umwandeln</th><td>Ein Intel N100 oder besser, mit seinem Grafikchip</td></tr>
+    </tbody>
+  </table>
+  <p class="updated">Für eine Person aufs Mal. Aus Messungen auf einem anderen Computer hergeleitet, auf diesen Prozessoren nicht ausprobiert.</p>
+
+  <h2>So geht es</h2>
+  <ol class="steps">
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 25V8h8l3 4h13v13z"/><path d="M12 16.5v5l4.5-2.5z"/></svg><div><strong>Lege deine Filme in Ordner.</strong> Jeden Film mit Titel und Jahr, zum Beispiel <em>Blade Runner (1982)</em>.</div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="5" y="5" width="22" height="22" rx="3"/><path d="M16 10v9M12 15.5l4 4 4-4M11 23h10"/></svg><div><strong>Starte den Server auf deinem NAS oder Computer.</strong> Ein kurzer Text sagt Docker, wo deine Filme liegen.</div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="6" width="26" height="20" rx="3"/><path d="M3 11.5h26M9 19h.01M14 19h.01M19 19h4"/></svg><div><strong>Mach dich zum Besitzer.</strong> Öffne die Seite des Servers zu Hause im Browser und gib seinen Einrichtungscode ein.</div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="5" width="10" height="14" rx="1.5"/><rect x="18" y="5" width="10" height="14" rx="1.5"/><path d="M4 24h10M18 24h6"/></svg><div><strong>Füge eine Bibliothek hinzu.</strong> Wähle den Ordner. Titel und Bilder kommen von selbst.</div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="6" width="26" height="17" rx="2"/><path d="M11 27h10M16 23v4"/></svg><div><strong>Starte die App auf dem Fernseher oder Handy.</strong> Sie sucht den Server selbst in deinem Netzwerk.</div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M12.5 16l2.5 2.5 4.5-5"/></svg><div><strong>Genehmige das Gerät.</strong> Es zeigt einen Code, und du sagst auf der Seite des Servers Ja dazu. Fertig.</div></li>
+  </ol>
+  <p>Jeder Schritt steht ausführlich in <a href="#guide">der ganzen Anleitung</a> unten.</p>
+
+  <!-- When the server is public: this section becomes "Get it", with the address of the download and of the apps. -->
+  <h2 id="until-then">Noch nicht für alle offen</h2>
+  <p>Der Server lässt sich bisher nicht öffentlich herunterladen, und die Apps gibt es auf Einladung. Wenn sich das ändert, steht es hier.</p>
+  <p>Bis dahin:</p>
+  <ul>
+    <li><strong>Probiere die Demo aus.</strong> Wenn du die App hast, wähle auf ihrer ersten Seite <em>Demo ausprobieren</em>. Das ist ein öffentlicher Server mit freien Filmen, zum Umschauen. Du brauchst dafür nichts Eigenes.</li>
+    <li><strong>Mach deine Ordner bereit.</strong> <a href="#folders">Wie sie aussehen sollen</a>, steht oben.</li>
+  </ul>
+
+  <h2 id="not-found">Wenn die App keinen Server findet</h2>
+  <h3>Läuft der Server?</h3>
+  <p>Öffne zu Hause im Browser <code>http://192.168.1.20:8790</code>, mit der Adresse deines NAS anstelle dieser Zahlen. Wenn eine Seite aufgeht, ist der Server in Ordnung, und es ist einer der Punkte unten.</p>
+  <h3>Sind beide im selben Netzwerk?</h3>
+  <p>Ein Gäste-WLAN ist ein eigenes Netzwerk: Von dort sieht die App den Server nicht. Ein Handy muss in deinem WLAN sein und nicht im Mobilfunknetz.</p>
+  <h3>Gib die Adresse von Hand ein</h3>
+  <p>Die erste Seite der App nimmt auch eine Adresse an. Tippe nur die Zahlen, zum Beispiel <code>192.168.1.20</code>. Auf einem iPhone geht ein Name wie <code>nas.home</code> nicht.</p>
+  <h3>iPhone und iPad: Erlaube das lokale Netzwerk</h3>
+  <p>Die App fragt einmal, ob sie Geräte in deinem Netzwerk finden darf. Wenn du Nein gesagt hast, schalte cinemaONE unter <em>Einstellungen › Datenschutz &amp; Sicherheit › Lokales Netzwerk</em> ein.</p>
+  <h3>Von Hand geht es, von selbst nicht</h3>
+  <p>Dann fehlt wahrscheinlich die Zeile <code>network_mode: host</code> dort, wo der Server in Docker gestartet wird. Ohne sie kann er sich in deinem Netzwerk nicht melden.</p>
+
+  <details class="guide" id="guide">
+  <summary><h2>Die ganze Anleitung</h2><span>Jeder Schritt auf einem NAS, ausführlich. Ein Entwurf vom 1. Januar 2027.</span></summary>
+  <p>Das Beispiel ist ein NAS von UGREEN mit UGOS Pro. Auf anderen Geräten mit Docker heissen die Knöpfe anders. Die Knöpfe des NAS stehen hier auf Englisch; ihre deutschen Namen haben wir noch nicht geprüft. Der Server selbst läuft jeden Tag, bisher auf einem Computer. Die Schritte 4 bis 8 sind in einem leeren Container durchgespielt, begrenzt auf Prozessor und Arbeitsspeicher eines kleinen NAS. Ein NAS von UGREEN haben wir selbst nicht ausprobiert: Was mit <span class="untried">(nicht ausprobiert)</span> bezeichnet ist, stammt von den Seiten von UGREEN oder von Leuten, die eines haben.</p>
+  <p><strong>Drei Wörter der Docker-App.</strong> Ein <em>Image</em> ist das Programm, wie du es lädst. Ein <em>Container</em> ist das laufende Programm. Ein <em>Projekt</em> ist ein kurzer Text, die <em>Compose-Datei</em>, die sagt, wie es gestartet wird.</p>
+
+  <h3>1. Finde zwei Nummern heraus</h3>
+  <p>Der Server soll als du arbeiten und nicht als Administrator des ganzen Geräts. Dafür braucht er die Nummer deines Benutzers und die deiner Gruppe.</p>
+  <ol>
+    <li>Schalte unter <strong>Control Panel › Terminal</strong> SSH ein. Damit tippst du auf deinem Computer Befehle für das NAS. <span class="untried">(nicht ausprobiert)</span></li>
+    <li>Öffne auf deinem Computer <em>Terminal</em> (Mac, Linux) oder <em>Windows Terminal</em> und melde dich mit deinem Namen auf dem NAS und seiner Adresse an: <code>ssh deinname@192.168.1.20</code>. Beim ersten Mal fragt es, ob es weitergehen soll: Tippe <code>yes</code>. Dann will es dein Passwort für das NAS. Beim Tippen erscheint nichts; das ist normal.</li>
+    <li>Tippe <code>id</code>. Die Antwort beginnt etwa so: <code>uid=1000(deinname) gid=10(admin)</code>. Schreib die Nummer nach <code>uid=</code> und die nach <code>gid=</code> auf.</li>
+  </ol>
+  <p>Schalte SSH wieder aus, wenn du fertig bist.</p>
+
+  <h3>2. Lege seinen Ordner an</h3>
+  <p>Lege in der App <em>Files</em> im freigegebenen Ordner <code>docker</code> einen Ordner <code>cinemaone-server</code> an. Dort hat der Server seine Datenbank, Bilder und Einstellungen. Wenn dein NAS eine SSD hat, lege den Ordner darauf. Auf Festplatten geht es auch, nur öffnen sich manche Seiten langsamer.</p>
+
+  <h3>3. Lade den Server</h3>
+  <!-- When the server is public: how to load it, and its full name for the image line in step 4. -->
+  <p class="note">Dieser Schritt geht noch nicht, weil es keinen öffentlichen Download gibt. Er wird hier beschrieben.</p>
+
+  <h3>4. Starte ihn</h3>
+  <ol>
+    <li>Öffne die App <strong>Docker</strong>, dann <strong>Project › Create</strong>. <span class="untried">(nicht ausprobiert)</span></li>
+    <li>Nenne das Projekt <code>cinemaone-server</code> und wähle den Ordner aus Schritt 2.</li>
+    <li>Füge diesen Text ein und ändere die Zeilen mit <code>&lt;-</code>. Lass die Leerzeichen am Anfang jeder Zeile, wie sie sind: Sie gehören dazu.</li>
+  </ol>
+  <pre class="as-is" tabindex="0" role="region" aria-label="Compose-Datei"><code>services:
+  cinemaone-server:
+    image: cinemaone-server:VERSION # &lt;-
+    container_name: cinemaone-server
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      PUID: "1000" # &lt;-
+      PGID: "10" # &lt;-
+    volumes: # &lt;-
+      - /volume1/docker/cinemaone-server:/config
+      - /volume1/Media/Films:/media/Films:ro
+      - /volume1/Media/Series:/media/Series:ro
+      # - /volume1/Media/Music:/media/Music:ro
+    # devices:
+    #   - /dev/dri:/dev/dri
+    mem_limit: 4g
+    cpu_shares: 512
+    stop_grace_period: 30s</code></pre>
+  <ul>
+    <li><code>image</code>: Name und Version des Servers aus Schritt 3.</li>
+    <li><code>PUID</code> und <code>PGID</code>: die zwei Nummern aus Schritt 1.</li>
+    <li><code>volumes</code>: zuerst der Ordner aus Schritt 2, dann, wo deine Filme und Serien liegen. Ändere nur den Teil vor <code>:/config</code> oder <code>:/media/…</code> und lösche die Zeilen, die du nicht brauchst. <code>:ro</code> heisst, dass der Server nur lesen darf.</li>
+  </ul>
+  <p>Erstelle das Projekt. Der Server startet in wenigen Sekunden.</p>
+
+  <h3>5. Mach dich zum Besitzer</h3>
+  <ol>
+    <li>Öffne in der Docker-App den Container <code>cinemaone-server</code> und dort <strong>Log</strong> (Protokoll). Gegen Ende steht eine Zeile wie <code>Setup code ABCD-2345</code>. Nur die letzte gilt.</li>
+    <li>Öffne zu Hause im Browser <code>http://192.168.1.20:8790</code>, mit der Adresse deines NAS.</li>
+    <li>Gib den Einrichtungscode und deinen Namen ein, dann <strong>Weiter</strong>.</li>
+    <li>Wähle <strong>Authenticator-App einrichten</strong>. Scanne das Bild mit dieser App, gib die sechs Ziffern ein, die sie zeigt, und wähle <strong>Bestätigen</strong>. Ab jetzt meldest du dich mit deinem Namen und einem solchen Code an.</li>
+  </ol>
+
+  <h3>6. Füge deine Filme hinzu</h3>
+  <ol>
+    <li>Wähle auf der ersten Seite <strong>Bibliothek hinzufügen</strong>, dann ihre Art: Filme, Serien, Musik, oder Videos für alles andere.</li>
+    <li>Gib unter <em>Token</em> deines von TMDB ein. Du findest es dort in den Einstellungen deines Kontos, unter <a href="https://www.themoviedb.org/settings/api">API</a>. TMDB will zuerst in einem kurzen Formular wissen, wofür es ist. Du kannst das Feld auch leer lassen und das Token später unter <strong>Verwalten › Server › Integrationen</strong> nachtragen; bis dahin fehlen Bilder und Beschreibungen.</li>
+    <li>Kreuze den Ordner an und wähle <strong>Bibliothek hinzufügen</strong>. Die Titel erscheinen, während der Server liest.</li>
+  </ol>
+  <p>Füge für jede Art eine eigene Bibliothek hinzu, eine kleine zuerst. Filme, die du später auf das NAS kopierst, kommen nach ein paar Minuten von selbst dazu.</p>
+
+  <h3>7. Verbinde den Fernseher und das Handy</h3>
+  <ol>
+    <li>Starte cinemaONE. Ein iPhone oder iPad fragt, ob die App Geräte in deinem Netzwerk finden darf: Erlaube es.</li>
+    <li>Wähle deinen Server aus der Liste. Wenn er fehlt, gib seine Adresse von Hand ein, zum Beispiel <code>192.168.1.20</code>.</li>
+    <li>Die App zeigt einen Code mit acht Zeichen. Am Fernseher scannst du das Bild dazu mit dem Handy. Auf einem Handy oder Tablet wählst du <strong>Seite auf diesem Handy öffnen</strong>. Am Computer öffnest du <code>http://192.168.1.20:8790/pair</code> und gibst den Code ein.</li>
+    <li>Melde dich dort an wie in Schritt 5 und wähle <strong>Genehmigen</strong>. Ein paar Sekunden später geht es in der App von selbst weiter, und sie fragt, wer schaut.</li>
+  </ol>
+  <p>Ein Code gilt zehn Minuten. Danach bietet die App einen neuen an.</p>
+
+  <h3>8. Ein paar Einstellungen</h3>
+  <p>Im Browser, unter <strong>Verwalten › Server › Einstellungen</strong>:</p>
+  <ul>
+    <li><strong>Name:</strong> wie die Apps diesen Server nennen.</li>
+    <li><strong>Sprachen</strong> und <strong>Regionen:</strong> in welchen Sprachen die Beschreibungen gespeichert werden und wessen Altersfreigaben und Starttermine gelten.</li>
+    <li><strong>Jobs:</strong> was der Server in ruhigen Stunden vorbereitet: <em>Bilder gleichzeitig</em>, <em>Spulvorschauen gleichzeitig</em> und <em>Folgen-Fingerabdrücke gleichzeitig</em>, um Intros und Abspann zu überspringen. Am Anfang ist alles aus, also <code>0</code>. Stelle auf einem kleinen NAS eines nach dem anderen auf <code>1</code> und lass es ein paar Tage so.</li>
+  </ul>
+  <p>Leute aus deinem Haushalt fügst du unter <strong>Verwalten › Leute</strong> hinzu.</p>
+
+  <h3>Der Grafikchip</h3>
+  <p>Er ist nur nötig, um Filme in 4K und HDR umzuwandeln. Bring zuerst alles andere zum Laufen. Nimm dann in den zwei Zeilen <code>devices</code> und <code>/dev/dri</code> das <code>#</code> und das Leerzeichen danach weg, lass die übrigen Leerzeichen stehen und starte das Projekt neu. Gib unter <strong>Verwalten › Server › Einstellungen › Jobs › GPU</strong> <code>/dev/dri/renderD128</code> ein und starte den Server neu, wo die Seite es anbietet. Wenn der Server dann nicht mehr startet, gibt das NAS seinen Chip nicht her: Setze die <code>#</code> wieder ein.</p>
+
+  <h3>Aktualisieren, sichern, entfernen</h3>
+  <ul>
+    <li><strong>Aktualisieren:</strong> Ändere in der Compose-Datei die Version hinter <code>image</code> und starte das Projekt neu. Deine Einstellungen und alles, was du geschaut hast, bleiben. Schalte das NAS dabei nicht aus.</li>
+    <li><strong>Sichern:</strong> Alles, was der Server weiss, liegt in seinem Ordner. Halte das Projekt an, kopiere den Ordner und starte es wieder.</li>
+    <li><strong>Entfernen:</strong> Lösche das Projekt, dann das Image, dann den Ordner des Servers. Deine Filme wurden nur gelesen, du musst also nichts zurückstellen.</li>
+  </ul>
+
+  <h3>Wenn etwas nicht stimmt</h3>
+  <table>
+    <thead><tr><th scope="col">Was du siehst</th><th scope="col">Was es heisst</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Die Seite öffnet sich nicht</th><td>Die Adresse braucht <code>http://</code> und <code>:8790</code>. Steht im Log <em>Address already in use</em>, benutzt ein anderes Programm diesen Port.</td></tr>
+      <tr><th scope="row">Im Log steht <em>cannot be written by user</em></th><td><code>PUID</code> und <code>PGID</code> sind nicht der Besitzer des Ordners des Servers.</td></tr>
+      <tr><th scope="row">Im Log steht <em>cannot be read by user</em></th><td>Dieser Benutzer darf deine Filme nicht lesen. Gib ihm das Recht dazu, oder nimm die Nummer eines Benutzers, der es hat.</td></tr>
+      <tr><th scope="row">Das Projekt startet nicht und nennt eine Zeile</th><td>Die Leerzeichen am Anfang dieser Zeile sind nicht wie im Original. Füge den Text noch einmal ein.</td></tr>
+      <tr><th scope="row">Nach einer Weile noch keine Filme</th><td>Schau dir die Namen der Ordner an. Ein Film ohne Jahr wird übergangen.</td></tr>
+      <tr><th scope="row">Ein Film stockt auf dem Fernseher</th><td>Meistens das WLAN. Versuche es mit einem Netzwerkkabel, zumindest für 4K.</td></tr>
+      <tr><th scope="row">Ein Film läuft in den Apps, aber nicht im Browser</th><td>Der Browser kann ihn so nicht abspielen, und das Gerät ist zu schwach zum Umwandeln, oder der Film ist in HDR und es gibt keinen Grafikchip.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Lass ihn vorerst zu Hause.</strong> Den Server aus dem Internet zu erreichen, braucht mehr, als diese Anleitung sagt. Öffne den Port 8790 nicht in deinem Router.</p>
+  </details>
+</main>
+<footer>cinemaONE, Schweiz</footer>
+</body>
+</html>

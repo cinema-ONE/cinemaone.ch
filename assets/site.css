@@ -33,4 +33,4 @@ a { color: var(--accent-soft); text-underline-offset: 3px; }
 a:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; border-radius: 3px; }
 .updated { color: var(--ink-3); font-size: 15px; }
 pre { background: var(--plate); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-footer { border-top: 1px solid var(--line); padding-block: 16px 32px; color: var(--ink-3); font-size: 14px; }
+footer { max-width: 82.5ch; border-top: 1px solid var(--line); padding-block: 16px 32px; color: var(--ink-3); font-size: 14px; }
