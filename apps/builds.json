@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "builds": [
+    {
+      "app": "cinemaONE",
+      "system": "ios",
+      "build": 1477,
+      "version": "2026.12.0",
+      "published_at": "2027-01-02T10:08:38Z"
+    },
+    {
+      "app": "cinemaONE",
+      "system": "tvos",
+      "build": 3951,
+      "version": "2026.12.0",
+      "published_at": "2027-01-02T10:08:38Z"
+    },
+    {
+      "app": "cinemaONE",
+      "system": "android",
+      "build": 1031,
+      "version": "2026.12.0",
+      "published_at": "2027-01-02T10:08:38Z"
+    },
+    {
+      "app": "cinemaONE",
+      "system": "androidtv",
+      "build": 3951,
+      "version": "2026.12.0",
+      "published_at": "2027-01-02T10:08:38Z"
+    }
+  ]
+}
